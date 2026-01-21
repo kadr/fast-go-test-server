@@ -59,11 +59,6 @@ func chatInfo(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	// UserService (getUser): Критичный. Отвечает быстро (10ms). Если упал — 500 ошибка.
-
-	// VectorMemory (getContext): Тяжелый, нестабильный. Может отвечать 100ms, может 3 секунды, может упасть. Не критичный (если не ответил/упал — отдаем ответ без него).
-
-	// PermissionsService (checkAccess): Критичный. Отвечает 50ms.
 	mux := http.NewServeMux()
 	mux.HandleFunc("/chat-info", chatInfo)
 
